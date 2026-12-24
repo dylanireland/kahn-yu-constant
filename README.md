@@ -69,8 +69,9 @@ The bound 0.33511... rests on the proof in the paper, which uses no computation.
 
 ## What was known, and what is open
 
-- The bound 1/4 is due to Kahn and Yu [1], and the bound 1/e to Fishburn [2]. The author could not read these
-  two papers and knows their results from the survey [3] and from the article [4].
+- The bound 1/4 is due to Kahn and Yu [1], and the bound 1/e to Fishburn [2]. Fishburn proves it for a
+  version with "at least 1/2" and calls it the best bound known then. The paper [1] could not be obtained; what
+  is said about it comes from the survey [3] and from the article [4].
 - Kahn and Yu proved their theorem for random points of arbitrary convex bodies, and there 1/4 is the best
   possible number [4]. For lists of tasks the best possible number is somewhere from 1/4 to 0.33511...
 - Floating-point experiments with other models give numbers near 0.315. This is not proved.

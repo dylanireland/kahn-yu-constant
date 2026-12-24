@@ -31,14 +31,14 @@
 
 \begin{abstract}
 Let $f$ be a uniformly random linear extension of a finite poset, and let $x,y,z$ be three of its elements. Kahn and Yu
-proved in 1998 that $\mathbb P(f(x)<f(y))>1/2$ and $\mathbb P(f(y)<f(z))>1/2$ imply $\mathbb P(f(x)<f(z))>1/4$. By a result
-of Fishburn from 1986 the optimal constant in place of $1/4$ is at most $1/e=0.3678\dots$, and according to a survey
-of Chan and Pak, who ask for the optimal constant, Kahn and Yu wrote that $1/e$ is likely to be the correct value. We show
-that it is not: the optimal constant is at most $(4\sin10^\circ)^3<0.3352$. For the proof we take three independent
-random variables, a constant and two that come from exponential distributions, and show that they are the limit of the
-rescaled heights of three elements in a sequence of posets. We also give an explicit poset with $316$ elements in which
-the first two probabilities are larger than $1/2$ and the third one is $0.36766\dots$, which is smaller than $1/e$.
-Its linear extensions are counted exactly by a short formula. The value of the optimal constant remains open.
+proved in 1998 that $\mathbb P(f(x)<f(y))>1/2$ and $\mathbb P(f(y)<f(z))>1/2$ imply $\mathbb P(f(x)<f(z))>1/4$. Fishburn had
+found the upper bound $1/e=0.3678\dots$ for the best constant in 1986, and according to a survey of Chan and Pak, who
+ask for its value, Kahn and Yu wrote that $1/e$ is likely to be correct. We show that it is not: the optimal
+constant is at most $(4\sin10^\circ)^3<0.3352$. For the proof we take three independent random variables, a constant and
+two that come from exponential distributions, and show that they are the limit of the rescaled heights of three elements
+in a sequence of posets. We also give an explicit poset with $316$ elements in which the first two probabilities are
+larger than $1/2$ and the third one is $0.36766\dots<1/e$. Its linear extensions are counted exactly by a short formula.
+The value of the optimal constant remains open.
 \end{abstract}
 
 \maketitle
@@ -69,19 +69,23 @@ $\kappa\ge\frac14$.
 
 Let us write $x\mapsto y$ for $\Pro_P(x\prec y)>\frac12$. Fishburn showed in 1974 that this relation is not transitive: there are posets with
 $x\mapsto y$, $y\mapsto z$ and $z\mapsto x$ \cite[Proposition 13.6]{CP}. So the question is how small $\Pro_P(x\prec z)$ can be if
-$x\mapsto y$ and $y\mapsto z$. According to the survey of Chan and Pak \cite[Section 13.5]{CP}, Fishburn \cite{Fishburn} showed in 1986 that the
-constant $\frac14$ in Theorem~\ref{thm:KY} cannot be replaced by $1/e=0.3678\dots$, so that $\kappa\le1/e$. Kahn and Yu wrote about his number $1/e$,
-again according to the survey, that it is \emph{likely to be the correct value}. Yu \cite{Yu} proved that the relation
-$\Pro_P(x\prec y)>\varrho$ is transitive for every $\varrho>0.78005$ \cite[Theorem 13.9]{CP}.
+$x\mapsto y$ and $y\mapsto z$. In 1986 Fishburn \cite{Fishburn} studied the function
+\[
+  f(\lambda,\mu)=\inf\bigl\{\Pro_P(x\prec z)\,:\,\Pro_P(x\prec y)\ge\lambda\ \text{and}\ \Pro_P(y\prec z)\ge\mu\bigr\} .
+\]
+The result is that $f(\lambda,1-\lambda)\le1/e$ for $0<\lambda<1$ \cite[Theorem 2]{Fishburn}. In particular $f(\frac12,\frac12)\le1/e=0.3678\dots$, and
+the paper calls this the best bound that is presently known. The construction does not work for $\lambda+\mu>1$, as is remarked there. For the strict
+inequalities in \eqref{eq:kappa} Theorem 3 of the same paper gives $\kappa\le1-\frac14(1+\log4)=0.4034\dots$ The exact value of $f(\lambda,\mu)$ for
+$\lambda+\mu\ge1$ and $\max\{\lambda,\mu\}<1$ is offered there as a challenge to interested readers. Since $f(\frac12,\frac12)\le\kappa$, the upper bounds for
+$\kappa$ in this paper hold for $f(\frac12,\frac12)$ as well.
 
-We have not been able to read the papers of Fishburn \cite{Fishburn}, Kahn and Yu \cite{KY} and Yu \cite{Yu}, nor the article of Brightwell
-\cite{Brightwell} on balanced pairs. What we say about their contents is taken from \cite{CP}, from the review of \cite{Fishburn} in zbMATH and
-from the paper of De Loof, De Baets and De Meyer \cite{DDD}. We know of no earlier upper bound for $\kappa$ below $1/e$, but we cannot exclude that one of
-these papers contains more than what is quoted from it.
+In the survey of Chan and Pak \cite[Section 13.5]{CP} the bound $1/e$ is stated for the strict inequalities in Theorem~\ref{thm:KY}, and Kahn and Yu are quoted
+with the words that $1/e$ is \emph{likely to be the correct value}. Yu \cite{Yu} proved that the relation $\Pro_P(x\prec y)>\varrho$ is transitive for every
+$\varrho>0.78005$ \cite[Theorem 13.9]{CP}.
 
-According to the review, Fishburn studied the infimum of $\Pro_P(x\prec z)$ under the conditions $\Pro_P(x\prec y)\ge\lambda$ and $\Pro_P(y\prec z)\ge\mu$,
-as a function of $\lambda$ and $\mu$. For $\lambda=\mu=\frac12$ these conditions are weaker than those in \eqref{eq:kappa}. So this infimum is at most
-$\kappa$, and the upper bounds of this paper hold for it as well.
+We have not been able to read the papers of Kahn and Yu \cite{KY} and of Yu \cite{Yu}. What we say about their contents is taken from \cite{CP} and from the
+paper of De Loof, De Baets and De Meyer \cite{DDD}. We know of no earlier upper bound below $1/e$, but we cannot exclude that one of these two papers contains more
+than what is quoted from it.
 
 \subsection{Results}
 
@@ -315,6 +319,13 @@ for $K\to\infty$ we get $\kappa\le\alpha^3$. This holds for every $\alpha>\alpha
 \eqref{eq:value}.
 \end{proof}
 
+\subsection{Remark}
+
+The mechanism behind Lemma~\ref{lem:limit}, an element whose height has an exponential distribution next to one whose height is almost fixed, is not new. Aires and Kahn
+\cite[Section 11]{AK} used it in 2025, with a complete proof in \cite[Example 5.2]{Aires}, to show that two elements $x$ and $y$ with the same average height in a random linear extension can have $\Pro_P(x\prec y)\le1/e+\varepsilon$
+for every $\varepsilon>0$. This is the case of one exponential variable, $X=1-E$ and $Z=0$. By a theorem of Gr\"unbaum $\Pro_P(x\prec y)\ge1/e$ for all such pairs, see Brightwell
+\cite[Section 4.2]{Brightwell}, so this also answers the question that Brightwell asks there. We use two such variables of different size.
+
 \section{The poset with 316 elements}\label{sec:explicit}
 
 \subsection{Where it comes from}
@@ -403,6 +414,12 @@ contents.
 
 \begin{thebibliography}{9}
 \raggedright
+
+\bibitem{Aires}
+M. Aires, \emph{Balancing linear extensions in posets}, PhD thesis, Rutgers University, 2026. \href{https://doi.org/10.7282/t3-hxs2-2221}{doi:10.7282/t3-hxs2-2221}.
+
+\bibitem{AK}
+M. Aires and J. Kahn, Balancing extensions in posets of large width, preprint, 2025. \href{https://arxiv.org/abs/2509.11549}{arXiv:2509.11549}.
 
 \bibitem{Brightwell}
 G. Brightwell, Balanced pairs in partial orders, \emph{Discrete Math.} \textbf{201} (1999), 25-52.

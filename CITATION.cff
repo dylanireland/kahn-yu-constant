@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The optimal constant in a theorem of Kahn and Yu on linear extensions is smaller than 1/e"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Kahn and Yu proved in 1998 that for three elements x, y, z of a finite poset and a uniformly random linear
+  extension f, P(f(x) < f(y)) > 1/2 and P(f(y) < f(z)) > 1/2 imply P(f(x) < f(z)) > 1/4. The optimal constant in
+  place of 1/4 was thought to be 1/e. This repository has a paper that shows that it is at most
+  (4 sin 10 degrees)^3 < 0.3352, an explicit poset with 316 elements for which the third probability is smaller than
+  1/e, and two programs that check this poset exactly. Not peer reviewed. The programs and the data are under the MIT
+  License. The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - linear extension
+  - poset
+  - proportional transitivity
+  - order polytope

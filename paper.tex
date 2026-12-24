@@ -1,0 +1,438 @@
+% The optimal constant in a theorem of Kahn and Yu on linear extensions is smaller than 1/e. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The optimal constant in a theorem of Kahn and Yu on linear extensions is smaller than 1/e}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The constant in a theorem of Kahn and Yu]{The optimal constant in a theorem of Kahn and Yu on linear extensions is smaller than $1/e$}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{06A07, 60C05, 05A20}
+\keywords{linear extension, finite poset, proportional transitivity, order polytope, exponential distribution}
+
+\begin{document}
+
+\begin{abstract}
+Let $f$ be a uniformly random linear extension of a finite poset, and let $x,y,z$ be three of its elements. Kahn and Yu
+proved in 1998 that $\mathbb P(f(x)<f(y))>1/2$ and $\mathbb P(f(y)<f(z))>1/2$ imply $\mathbb P(f(x)<f(z))>1/4$. By a result
+of Fishburn from 1986 the optimal constant in place of $1/4$ is at most $1/e=0.3678\dots$, and according to a survey
+of Chan and Pak, who ask for the optimal constant, Kahn and Yu wrote that $1/e$ is likely to be the correct value. We show
+that it is not: the optimal constant is at most $(4\sin10^\circ)^3<0.3352$. For the proof we take three independent
+random variables, a constant and two that come from exponential distributions, and show that they are the limit of the
+rescaled heights of three elements in a sequence of posets. We also give an explicit poset with $316$ elements in which
+the first two probabilities are larger than $1/2$ and the third one is $0.36766\dots$, which is smaller than $1/e$.
+Its linear extensions are counted exactly by a short formula. The value of the optimal constant remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+
+Let $P$ be a finite poset with $n$ elements. A \emph{linear extension} of $P$ is a bijection
+$f\colon P\to\{1,\dots,n\}$ such that $v<w$ in $P$ implies $f(v)<f(w)$. We choose $f$ uniformly at random among all linear
+extensions of $P$. For $v,w\in P$ we write $v\prec w$ for the event $f(v)<f(w)$, and $\Pro_P(v\prec w)$ for its
+probability. So $<$ is the given partial order, and $\prec$ is a random linear order that extends it.
+
+\begin{theorem}[Kahn and Yu \cite{KY}, see {\cite[Theorem 13.7]{CP}}]\label{thm:KY}
+Let $x,y,z$ be elements of a finite poset $P$ with $\Pro_P(x\prec y)>\frac12$ and $\Pro_P(y\prec z)>\frac12$. Then
+$\Pro_P(x\prec z)>\frac14$.
+\end{theorem}
+
+Chan and Pak \cite[Question 13.8]{CP} ask for the optimal constant in place of $\frac14$. We write it as
+\begin{equation}\label{eq:kappa}
+  \kappa=\inf\bigl\{\Pro_P(x\prec z)\,:\,\Pro_P(x\prec y)>\tfrac12\ \text{and}\ \Pro_P(y\prec z)>\tfrac12\bigr\},
+\end{equation}
+where $P$ runs through all finite posets and $x,y,z$ through the elements of $P$. The theorem with a number $c$ in place of
+$\frac14$ is true for every $c<\kappa$ and false for every $c>\kappa$, and Theorem~\ref{thm:KY} shows that
+$\kappa\ge\frac14$.
+
+\subsection{What was known}
+
+Let us write $x\mapsto y$ for $\Pro_P(x\prec y)>\frac12$. Fishburn showed in 1974 that this relation is not transitive: there are posets with
+$x\mapsto y$, $y\mapsto z$ and $z\mapsto x$ \cite[Proposition 13.6]{CP}. So the question is how small $\Pro_P(x\prec z)$ can be if
+$x\mapsto y$ and $y\mapsto z$. According to the survey of Chan and Pak \cite[Section 13.5]{CP}, Fishburn \cite{Fishburn} showed in 1986 that the
+constant $\frac14$ in Theorem~\ref{thm:KY} cannot be replaced by $1/e=0.3678\dots$, so that $\kappa\le1/e$. Kahn and Yu wrote about his number $1/e$,
+again according to the survey, that it is \emph{likely to be the correct value}. Yu \cite{Yu} proved that the relation
+$\Pro_P(x\prec y)>\varrho$ is transitive for every $\varrho>0.78005$ \cite[Theorem 13.9]{CP}.
+
+We have not been able to read the papers of Fishburn \cite{Fishburn}, Kahn and Yu \cite{KY} and Yu \cite{Yu}, nor the article of Brightwell
+\cite{Brightwell} on balanced pairs. What we say about their contents is taken from \cite{CP}, from the review of \cite{Fishburn} in zbMATH and
+from the paper of De Loof, De Baets and De Meyer \cite{DDD}. We know of no earlier upper bound for $\kappa$ below $1/e$, but we cannot exclude that one of
+these papers contains more than what is quoted from it.
+
+According to the review, Fishburn studied the infimum of $\Pro_P(x\prec z)$ under the conditions $\Pro_P(x\prec y)\ge\lambda$ and $\Pro_P(y\prec z)\ge\mu$,
+as a function of $\lambda$ and $\mu$. For $\lambda=\mu=\frac12$ these conditions are weaker than those in \eqref{eq:kappa}. So this infimum is at most
+$\kappa$, and the upper bounds of this paper hold for it as well.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+The optimal constant satisfies $\kappa\le(4\sin10^\circ)^3=48\sin10^\circ-8=0.33511\dots<1/e$.
+\end{theorem}
+
+The proof is in Sections~\ref{sec:model} and~\ref{sec:limit}. It shows that there are posets for which the three
+probabilities are as close as we like to those of a simple model with three independent random variables, but it does not lead to
+small examples. The next theorem gives an explicit poset, see Figure~\ref{fig:R}.
+
+\begin{theorem}\label{thm:explicit}
+Let $R$ be the union of the three chains
+\[
+  c_1<c_2<\dots<c_{296},\qquad a_1<a_2<\dots<a_{15}<x,\qquad y<b_1<b_2<b_3
+\]
+with $316$ elements in total, with the two additional relations $x<c_{178}$ and $c_{144}<y$ and all relations that follow from
+these by transitivity. Let $z=c_{167}$. Then
+\begin{align*}
+  \Pro_R(x\prec y)&=\frac{4155859852242564280697069}{8308854812699555934693575}=0.50017239\dots>\frac12,\\
+  \Pro_R(y\prec z)&=\frac{5293076382526}{10582601503175}=0.50016778\dots>\frac12,\\
+  \Pro_R(x\prec z)&=\frac{15888484195835828531151723}{43214118407232216744715604}=0.36766882\dots<\frac1e.
+\end{align*}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \draw (0,0) -- (12.6,0);
+  \draw (5,0) -- (6.4,1.5) -- (10.6,1.5);
+  \draw (0.8,-1.5) -- (2.6,-1.5);
+  \draw[dotted] (2.6,-1.5) -- (4.2,-1.5);
+  \draw (4.2,-1.5) -- (6.6,-1.5) -- (8.6,0);
+  \fill (0,0) circle (2pt);
+  \fill (5,0) circle (2pt);
+  \fill (7,0) circle (2pt);
+  \fill (8.6,0) circle (2pt);
+  \fill (12.6,0) circle (2pt);
+  \fill (6.4,1.5) circle (2pt);
+  \fill (7.8,1.5) circle (2pt);
+  \fill (9.2,1.5) circle (2pt);
+  \fill (10.6,1.5) circle (2pt);
+  \fill (0.8,-1.5) circle (2pt);
+  \fill (2.0,-1.5) circle (2pt);
+  \fill (5.0,-1.5) circle (2pt);
+  \fill (6.6,-1.5) circle (2pt);
+  \node[below] at (0,-0.05) {$c_1$};
+  \node[below] at (5,-0.05) {$c_{144}$};
+  \node[below] at (7,-0.05) {$z=c_{167}$};
+  \node[below right] at (8.6,0) {$c_{178}$};
+  \node[below] at (12.6,-0.05) {$c_{296}$};
+  \node[above] at (6.4,1.55) {$y$};
+  \node[above] at (7.8,1.55) {$b_1$};
+  \node[above] at (9.2,1.55) {$b_2$};
+  \node[above] at (10.6,1.55) {$b_3$};
+  \node[below] at (0.8,-1.55) {$a_1$};
+  \node[below] at (2.0,-1.55) {$a_2$};
+  \node[below] at (5.0,-1.55) {$a_{15}$};
+  \node[below] at (6.6,-1.55) {$x$};
+  \node[above] at (2.5,0) {\small $142$};
+  \node[above] at (6.1,0) {\small $22$};
+  \node[above] at (7.8,0) {\small $10$};
+  \node[above] at (10.6,0) {\small $117$};
+\end{tikzpicture}
+\caption{The poset $R$. Smaller elements are on the left. A number on the long chain says how many elements of this chain
+lie between the two marked ones.}
+\label{fig:R}
+\end{figure}
+
+The proof is in Section~\ref{sec:explicit}. The numbers of linear extensions are finite sums of products of binomial
+coefficients, and a computer adds them with whole numbers, without rounding.
+
+\section{Three random variables}\label{sec:model}
+
+Let $E$ and $E'$ be independent random variables that have the exponential distribution with mean $1$, so that
+$\Pro(E>v)=e^{-v}$ for $v\ge0$. Let $m$ and $d$ be positive numbers. We put
+\begin{equation}\label{eq:model}
+  X=m-E,\qquad Y=3E'-d,\qquad Z=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:model}
+Let $\alpha=e^{-m/3}$, $\beta=e^{-d/3}$ and $\varphi(w)=\frac12(3w-w^3)$. Then
+\[
+  \Pro(X<Y)=\varphi(\alpha\beta),\qquad \Pro(Y<Z)=1-\beta,\qquad \Pro(X<Z)=\alpha^3 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\Pro(X<Z)=\Pro(E>m)=e^{-m}=\alpha^3$ and $\Pro(Y<Z)=\Pro(E'<d/3)=1-e^{-d/3}=1-\beta$. Let $t=m+d$. Then $X<Y$ means
+$E+3E'>t$. If $E'=v$ is given, this has probability $1$ for $v>t/3$ and probability $e^{-(t-3v)}$ for $v\le t/3$. So
+\[
+  \Pro(X<Y)=e^{-t/3}+\int_0^{t/3}e^{-v}e^{-(t-3v)}\,dv
+  =e^{-t/3}+e^{-t}\cdot\frac{e^{2t/3}-1}2=\frac{3e^{-t/3}-e^{-t}}2 .
+\]
+This is $\varphi(\alpha\beta)$, because $e^{-t/3}=\alpha\beta$.
+\end{proof}
+
+\begin{lemma}\label{lem:sine}
+The function $\varphi$ is strictly increasing on $[0,1]$, and $\varphi(2\sin10^\circ)=\frac12$.
+\end{lemma}
+
+\begin{proof}
+We have $\varphi'(w)=\frac32(1-w^2)>0$ for $0\le w<1$. For $w=2\sin\theta$ we get
+$\varphi(w)=3\sin\theta-4\sin^3\theta=\sin3\theta$, and $\sin30^\circ=\frac12$.
+\end{proof}
+
+Let $\alpha_0=4\sin10^\circ=0.694592\dots$ If $\alpha_0<\alpha<1$, then we can choose $\beta<\frac12$ so close to $\frac12$ that
+$\alpha\beta>\frac12\alpha_0=2\sin10^\circ$. For these numbers the lemmas give
+\begin{equation}\label{eq:good}
+  \Pro(X<Y)>\tfrac12,\qquad \Pro(Y<Z)>\tfrac12,\qquad \Pro(X<Z)=\alpha^3 .
+\end{equation}
+For example, $\alpha=\frac7{10}$ and $\beta=\frac{499}{1000}$ give the probabilities $0.50264\dots$, $0.501$ and $0.343$, and the last
+one is already smaller than $1/e$. If $\alpha$ tends to $\alpha_0$, then $\Pro(X<Z)$ tends to $\alpha_0^3$. The equation
+$\varphi(\frac12\alpha_0)=\frac12$ says that $\alpha_0^3=12\alpha_0-8$, so that
+\begin{equation}\label{eq:value}
+  \alpha_0^3=48\sin10^\circ-8=0.33511\dots
+\end{equation}
+
+\section{The three variables as a limit of posets}\label{sec:limit}
+
+\subsection{Heights}
+
+The \emph{order polytope} $\OO(P)$ of a finite poset $P$ is the set of all maps $h\colon P\to[0,1]$ with $h(v)\le h(w)$ whenever
+$v<w$ in $P$ \cite{Stanley}. Let $h$ be a uniformly random point of $\OO(P)$. We call $h(v)$ the height of $v$. With probability
+$1$ the $n$ heights are different, and then their order defines a linear extension $f$ of $P$. For each linear extension the set of
+all $h$ with this order has the volume $1/n!$. Hence $f$ is uniformly distributed, and
+\begin{equation}\label{eq:heights}
+  \Pro_P(v\prec w)=\Pro\bigl(h(v)<h(w)\bigr)\qquad\text{for all }v\ne w\text{ in }P .
+\end{equation}
+If $P$ is the disjoint union of several posets, without relations between them, then $\OO(P)$ is the product of their order
+polytopes. In this case the heights in different parts are independent, and those in one part are distributed as if this
+part were the whole poset. If we turn $P$ upside down, then the map $h\mapsto1-h$ carries one order polytope to the other and keeps
+volumes, so the heights of the new poset are distributed as $1-h$.
+
+We use the beta distribution with parameters $p,q>0$, whose density on $(0,1)$ is proportional to $t^{p-1}(1-t)^{q-1}$. Its mean is
+$p/(p+q)$, and its variance is
+\begin{equation}\label{eq:beta}
+  \frac{pq}{(p+q)^2(p+q+1)}\le\frac1{4(p+q+1)} .
+\end{equation}
+
+\subsection{An element whose height is almost fixed}
+
+For $N\ge1$ let $U_N$ be the poset that consists of an element $z$, of $N$ elements below $z$ and of $N$ elements above $z$, with
+only the relations that follow from this. If $h(z)=t$ is given, then the other heights form an arbitrary point of
+$[0,t]^N\times[t,1]^N$. So the density of $h(z)$ is proportional to $t^N(1-t)^N$, and $h(z)$ has mean $\frac12$ and variance at most
+$1/(8N)$.
+
+\subsection{An element at an exponential distance}
+
+For integers $k,r,s\ge0$ let $T(k,r,s)$ be the poset that consists of two elements $x<t$, of $k$ elements below $x$, of $s$ more
+elements below $t$ and of $r$ elements above $t$, again with only the relations that follow from this. If the heights $h(x)=v$ and
+$h(t)=\tau$ with $v<\tau$ are given, then the other heights form an arbitrary point of $[0,v]^k\times[0,\tau]^s\times[\tau,1]^r$. So
+the pair $(h(x),h(t))$ has a density proportional to $v^k\tau^s(1-\tau)^r$ on $0<v<\tau<1$. In the variables $\rho=v/\tau$ and
+$\tau$ the density is proportional to
+\[
+  \rho^k\cdot\tau^{k+s+1}(1-\tau)^r\qquad(0<\rho<1,\ 0<\tau<1),
+\]
+because $dv=\tau\,d\rho$. This is a product. So $h(t)$ has the beta distribution with parameters $k+s+2$ and $r+1$, the ratio
+$h(x)/h(t)$ is independent of $h(t)$, and $\Pro(h(x)/h(t)\le\rho)=\rho^{k+1}$ for $0\le\rho\le1$. Hence $E=-(k+1)\log(h(x)/h(t))$
+satisfies $\Pro(E\ge v)=e^{-v}$ for $v\ge0$. In other words,
+\begin{equation}\label{eq:product}
+  h(x)=h(t)\,e^{-E/(k+1)},
+\end{equation}
+where $E$ is exponential with mean $1$ and independent of $h(t)$.
+
+\begin{lemma}\label{lem:limit}
+Let $c$ be a positive integer and $m>0$, and let $K$ run through the multiples of $c$. Put
+\[
+  k=\frac Kc,\qquad A=\Bigl\lfloor\frac{K^3}2+\frac{mK^2}2\Bigr\rfloor,\qquad s=A-k-2,\qquad r=K^3-A-1 .
+\]
+For all large $K$ the numbers $r$ and $s$ are not negative, and for $K\to\infty$ the random variable
+$2K\bigl(h(x)-\frac12\bigr)$ in the poset $T(k,r,s)$ converges in distribution to $m-cE$, where $E$ is exponential with mean $1$.
+\end{lemma}
+
+\begin{proof}
+The first statement is clear, because $A/K^3$ tends to $\frac12$. By the choice of $s$ and $r$ the height $h(t)$ has the beta
+distribution with parameters $A$ and $K^3-A$. Its mean $A/K^3$ differs from $\frac12+\frac m{2K}$ by at most $K^{-3}$, and its
+variance is at most $1/(4K^3)$ by \eqref{eq:beta}. So the random variable $H_K=2K\bigl(h(t)-\frac12\bigr)$ has a mean that
+differs from $m$ by at most $2K^{-2}$, and a variance of at most $1/K$. By Chebyshev's inequality $H_K$ tends to $m$ in
+probability, and therefore $h(t)$ tends to $\frac12$ in probability. Only the distribution for each single $K$ matters, so we may
+assume that the variable $E$ in \eqref{eq:product} is the same for all $K$. By \eqref{eq:product} we have
+\[
+  2K\bigl(h(x)-\tfrac12\bigr)=H_K-2h(t)\cdot K\bigl(1-e^{-E/(k+1)}\bigr).
+\]
+Since $K/(k+1)$ tends to $c$ and $(1-e^{-v})/v$ tends to $1$ for $v\to0$, the last factor $K(1-e^{-E/(k+1)})$ tends to $cE$ for every
+value of $E$. So the right side tends to $m-cE$ in probability, and this implies convergence in distribution.
+\end{proof}
+
+\subsection{The posets}
+
+Let $0<\alpha<1$ and $0<\beta<1$, and let $m=-3\log\alpha$ and $d=-3\log\beta$ as in Section~\ref{sec:model}. For a large multiple $K$
+of $3$ let $P_K$ be the disjoint union of the following three posets, with no relations between them.
+\begin{itemize}
+\item The poset $T(k,r,s)$ of Lemma~\ref{lem:limit} for $c=1$ and the number $m$, with its element $x$.
+\item The poset $T(k,r,s)$ of Lemma~\ref{lem:limit} for $c=3$ and the number $d$ in place of $m$, turned upside down. We call $y$ the
+element that was called $x$ in the lemma.
+\item The poset $U_N$ for $N=K^3$, with its element $z$.
+\end{itemize}
+
+\begin{proposition}\label{prop:limit}
+If $K\to\infty$ through the multiples of $3$, then
+\[
+  \Pro_{P_K}(x\prec y)\to\varphi(\alpha\beta),\qquad \Pro_{P_K}(y\prec z)\to1-\beta,\qquad
+  \Pro_{P_K}(x\prec z)\to\alpha^3 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $X_K=2K(h(x)-\frac12)$, $Y_K=2K(h(y)-\frac12)$ and $Z_K=2K(h(z)-\frac12)$. We compare them with the variables
+\eqref{eq:model}. By Lemma~\ref{lem:limit}, $X_K$ converges in distribution to $m-E=X$. Turning a poset upside down replaces $h$ by
+$1-h$ and so changes the sign of $2K(h-\frac12)$. So Lemma~\ref{lem:limit} says that $-Y_K$ converges in distribution to a variable
+distributed as $d-3E'$, which means that $Y_K$ converges in distribution to $3E'-d=Y$. The variable $Z_K$ has mean $0$ and a
+variance of at most $4K^2/(8K^3)=1/(2K)$, so it converges to $0=Z$.
+
+The three elements lie in different parts of $P_K$. Hence $X_K,Y_K,Z_K$ are independent for every $K$, and $X,Y,Z$ are
+independent as well. So the triple $(X_K,Y_K,Z_K)$ converges in distribution to $(X,Y,Z)$, and the differences $Y_K-X_K$,
+$Z_K-Y_K$ and $Z_K-X_K$ converge in distribution to
+\[
+  Y-X=E+3E'-(m+d),\qquad Z-Y=d-3E',\qquad Z-X=E-m .
+\]
+Each of these three random variables has a density. So there are no ties in the limit: each of them is $0$ with probability $0$, and
+its distribution function is continuous at $0$. Therefore $\Pro(Y_K-X_K>0)$ tends to $\Pro(Y-X>0)$, and the same is true for the other two
+differences. By \eqref{eq:heights} we have $\Pro_{P_K}(x\prec y)=\Pro(Y_K-X_K>0)$, and so on, and Lemma~\ref{lem:model} gives the
+limits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\alpha_0<\alpha<1$, and choose $\beta<\frac12$ as before \eqref{eq:good}. By Proposition~\ref{prop:limit} and \eqref{eq:good} we
+have $\Pro_{P_K}(x\prec y)>\frac12$ and $\Pro_{P_K}(y\prec z)>\frac12$ for all large $K$. So $\kappa\le\Pro_{P_K}(x\prec z)$ for these $K$, and
+for $K\to\infty$ we get $\kappa\le\alpha^3$. This holds for every $\alpha>\alpha_0$, so $\kappa\le\alpha_0^3$. The value is
+\eqref{eq:value}.
+\end{proof}
+
+\section{The poset with 316 elements}\label{sec:explicit}
+
+\subsection{Where it comes from}
+
+The poset $P_K$ has $4K^3-1$ elements. Most of them are needed to keep three heights almost fixed, independently of each other: the
+height of $z$, the height of the element $t$ above $x$, and the height of the corresponding element below $y$. But only the differences of these
+heights matter. In the poset $R$ of Theorem~\ref{thm:explicit} the three elements lie on one long chain, as $c_{167}$, $c_{178}$ and
+$c_{144}$, and then the differences fluctuate mainly because of the elements of the chain that lie between them. The $15$ elements below $x$ and
+the $3$ elements above $y$ have the same task as the $k$ elements in Lemma~\ref{lem:limit}. The numbers in $R$ were found by a computer
+search among posets of this form. The search found no smaller example of this form, but it was not complete. This explanation is not used in the
+proof.
+
+\subsection{Counting}
+
+Let $f$ be a linear extension of $R$. Let $i$ be the number of elements $c_1,c_2,\dots$ of the long chain that come before $x$, and let $j$ be the
+number of those that come before $y$. The relations $x<c_{178}$ and $c_{144}<y$ say that
+\begin{equation}\label{eq:D}
+  0\le i\le177,\qquad 144\le j\le296 .
+\end{equation}
+Since $z=c_{167}$, we have $x\prec z$ exactly for $i\le166$, and $y\prec z$ exactly for $j\le166$.
+
+\emph{Linear extensions with $x\prec y$.} Here $i\le j$. The elements before $x$ are $c_1,\dots,c_i$ and $a_1,\dots,a_{15}$. Between $x$ and
+$y$ there are only $c_{i+1},\dots,c_j$. After $y$ there are $c_{j+1},\dots,c_{296}$ and $b_1,b_2,b_3$. Two chains with $p$ and $q$ elements
+can be merged in $\binom{p+q}p$ ways, and the relations between the three blocks hold automatically. So the number of these linear extensions with
+given $i\le j$ is
+\begin{equation}\label{eq:A}
+  A(i,j)=\binom{i+15}{15}\binom{299-j}3 .
+\end{equation}
+
+\emph{Linear extensions with $y\prec x$.} Here $j\le i$. Let $g$ be the number of the elements $a_1,\dots,a_{15}$ that come before $y$, and let
+$\ell$ be the number of the elements $b_1,b_2,b_3$ that come before $x$. Before $y$ there are $c_1,\dots,c_j$ and $a_1,\dots,a_g$. Between $y$
+and $x$ there are $c_{j+1},\dots,c_i$, then $a_{g+1},\dots,a_{15}$, and $b_1,\dots,b_\ell$. After $x$ there are $c_{i+1},\dots,c_{296}$ and
+$b_{\ell+1},\dots,b_3$. So the number of these linear extensions with given $j\le i$ is
+\begin{equation}\label{eq:B}
+  B(i,j)=\sum_{g=0}^{15}\sum_{\ell=0}^{3}\binom{j+g}g\,\frac{(i-j+15-g+\ell)!}{(i-j)!\,(15-g)!\,\ell!}\,\binom{299-i-\ell}{3-\ell} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+The number of linear extensions of $R$ is
+\[
+  \sum_{i\le j}A(i,j)+\sum_{j\le i}B(i,j)=2401624630481930445587569692300,
+\]
+where $i$ and $j$ satisfy \eqref{eq:D}. The first sum is the number of those with $x\prec y$. If we keep only the terms with $j\le166$ in both
+sums, we get the number of those with $y\prec z$, and if we keep only the terms with $i\le166$, we get the number of those with $x\prec z$. The
+quotients are the three fractions in the theorem. We have evaluated the sums by computer, in whole numbers, see Section~\ref{sec:programs}. The first two are larger than $\frac12$, as one sees by doubling the numerators, and the
+third one is smaller than $0.36787$, while $1/e=0.367879\dots$
+\end{proof}
+
+A second way to count uses no formula for this special poset. An \emph{order ideal} is a set $I\subseteq R$ that contains with every element
+all smaller ones. Let $\mathrm{down}(I)$ be the number of linear extensions of $I$, and let $\mathrm{up}(I)$ be the number of linear
+extensions of $R\setminus I$. Both follow by recursion, if one adds the elements one at a time. The number of linear extensions with
+$v\prec w$ is the sum of $\mathrm{down}(I)\cdot\mathrm{up}(I\cup\{v\})$ over all order ideals $I$ that contain neither $v$ nor $w$ and for which
+$I\cup\{v\}$ is an order ideal. The poset $R$ has only $5933$ order ideals, and the sums give the same four numbers.
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files, together with the list of the $315$ covering relations of $R$ in the file \file{poset.json}.
+They are written in Python and need no other packages.
+
+The program \file{verify.py} evaluates the sums in the proof of Theorem~\ref{thm:explicit} in whole numbers. It compares the formulas \eqref{eq:A} and
+\eqref{eq:B}, for all $84$ posets of the same form with at most $8$ elements, with a count over all permutations.
+
+The program \file{second\_check.py} shares no code with the first one. It reads the relations of $R$ and counts with order ideals, as described at the
+end of Section~\ref{sec:explicit}. It also evaluates the three probabilities for the posets $P_K$ of Section~\ref{sec:limit} by numerical
+integration and compares them with the limits in Proposition~\ref{prop:limit}. This last part is an illustration in floating-point numbers.
+
+No computation is used in the proof of Theorem~\ref{thm:main}.
+
+\section{Open questions}
+
+The value of $\kappa$ remains open. We know that $\frac14\le\kappa\le0.33512$. According to \cite[Section 3]{DDD}, the theorem of Kahn and Yu holds for
+random points of arbitrary convex bodies in place of order polytopes, and in this larger class the constant $\frac14$ is optimal. So a better lower
+bound has to use more about order polytopes than their convexity.
+
+We do not believe that $(4\sin10^\circ)^3$ is the optimal constant. The following is numerical evidence only, and we have no proof of it. If the
+factor $3$ in \eqref{eq:model} is replaced by another one, then the best value in floating-point calculations is about $0.3342$, for a factor near
+$3.6$. A model in which $X$ and $Y$ are not independent, but have a joint density of exponential form on a triangle, gives about $0.315$. We have not
+proved that this second model is a limit of posets.
+
+We also do not know the smallest number of elements of a poset with $\Pro_P(x\prec y)>\frac12$, $\Pro_P(y\prec z)>\frac12$ and
+$\Pro_P(x\prec z)<1/e$.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the
+contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Brightwell}
+G. Brightwell, Balanced pairs in partial orders, \emph{Discrete Math.} \textbf{201} (1999), 25-52.
+\href{https://doi.org/10.1016/S0012-365X(98)00311-2}{doi:10.1016/S0012-365X(98)00311-2}.
+
+\bibitem{CP}
+S. H. Chan and I. Pak, Linear extensions of finite posets, \emph{EMS Surv. Math. Sci.} (2025),
+\href{https://doi.org/10.4171/EMSS/97}{doi:10.4171/EMSS/97}. \href{https://arxiv.org/abs/2311.02743}{arXiv:2311.02743}. Theorem
+and section numbers are those of version 2 on arXiv.
+
+\bibitem{DDD}
+K. De Loof, B. De Baets, and H. De Meyer, Cycle-free cuts of mutual rank probability relations, \emph{Kybernetika} \textbf{50} (2014),
+814-837. \href{https://doi.org/10.14736/kyb-2014-5-0814}{doi:10.14736/kyb-2014-5-0814}.
+
+\bibitem{Fishburn}
+P. C. Fishburn, Proportional transitivity in linear extensions of ordered sets, \emph{J. Combin. Theory Ser. B} \textbf{41} (1986), 48-60.
+\href{https://doi.org/10.1016/0095-8956(86)90027-4}{doi:10.1016/0095-8956(86)90027-4}.
+
+\bibitem{KY}
+J. Kahn and Y. Yu, Log-concave functions and poset probabilities, \emph{Combinatorica} \textbf{18} (1998), 85-99.
+\href{https://doi.org/10.1007/PL00009812}{doi:10.1007/PL00009812}.
+
+\bibitem{Stanley}
+R. P. Stanley, Two poset polytopes, \emph{Discrete Comput. Geom.} \textbf{1} (1986), 9-23.
+\href{https://doi.org/10.1007/BF02187680}{doi:10.1007/BF02187680}.
+
+\bibitem{Yu}
+Y. Yu, On proportional transitivity of ordered sets, \emph{Order} \textbf{15} (1998), 87-95.
+\href{https://doi.org/10.1023/A:1006086010382}{doi:10.1023/A:1006086010382}.
+
+\end{thebibliography}
+
+\end{document}

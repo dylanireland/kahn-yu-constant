@@ -62,8 +62,7 @@ tests the formulas on 84 small lists of the same form, with at most 8 tasks, by 
 
 This takes about a second as well. It shares no code with the first program and counts the orders from the
 list of rules in poset.json alone. Then it computes the three probabilities for the lists from the proof, with
-up to 28 billion tasks, by numerical integration, and prints them next to their limits. Both programs run on
-GitHub after every change.
+up to 28 billion tasks, by numerical integration, and prints them next to their limits.
 
 The bound 0.33511... rests on the proof in the paper, which uses no computation.
 

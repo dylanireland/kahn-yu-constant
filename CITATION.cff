@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.11876"
 license: MIT
 abstract: >-
   Kahn and Yu proved in 1998 that for three elements x, y, z of a finite poset and a uniformly random linear

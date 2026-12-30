@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11876](https://hexagonmath.org/2612.11876).
 
 Take a list of tasks and some rules of the form "this one has to be done before that one". Put the tasks into
 a random order that obeys all rules, where every such order has the same chance. Suppose that x comes before y
